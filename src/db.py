@@ -436,6 +436,9 @@ def start_run(channel_id: str, slot: int) -> int:
 
 def finish_run(run_id: int, status: str,
                videos_uploaded: int = 0, error_message: Optional[str] = None) -> None:
+    # owner-requested extra upload (EXTRA_RUN=1) never counts as the day's slot run
+    if status == "success" and os.environ.get("EXTRA_RUN") == "1":
+        status = "extra"
     conn = get_connection()
     with conn:
         conn.execute("""

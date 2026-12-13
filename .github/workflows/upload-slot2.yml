@@ -11,6 +11,10 @@ on:
         description: "Dry run (no actual upload)"
         required: false
         default: "false"
+      extra:
+        description: "Extra upload now (ignores today's guard, does not count as the daily slot)"
+        required: false
+        default: "false"
 
 concurrency:
   group: upload-channel_5
@@ -139,6 +143,7 @@ jobs:
           YT_API_KEY: ${{ secrets.YT_API_KEY }}
           YT_CHANNEL_ID: UC79uNqRCHm_cEWE_TsZnjAg
           DB_PAGE_ID: channel_5
+          EXTRA_RUN: ${{ github.event.inputs.extra == 'true' && '1' || '' }}
         run: python repost.py --slot 2 --channel channel_5
 
       - name: AI thumbnail for new long videos

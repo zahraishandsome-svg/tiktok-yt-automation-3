@@ -20,6 +20,7 @@ Horizontal source videos (width >= height) are NEVER converted:
 """
 
 import logging
+import os
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from typing import Dict, Any, Optional
@@ -72,7 +73,8 @@ def run_channel(channel: Dict[str, Any], slot: int, dry_run: bool = False) -> Di
 
     try:
         # Guard: don't double-run a slot that already succeeded today
-        if db.slot_already_ran(channel_id, slot):
+        # EXTRA_RUN=1 = owner-requested upload now: skip the once-a-day guard
+        if os.environ.get("EXTRA_RUN") != "1" and db.slot_already_ran(channel_id, slot):
             logger.info("[%s] Slot %d already ran successfully today — skipping", channel_id, slot)
             db.finish_run(run_id, "skipped")
             result["status"] = "skipped"
