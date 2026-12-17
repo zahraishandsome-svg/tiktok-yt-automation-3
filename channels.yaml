@@ -15,7 +15,7 @@ channels:
       - viral
       - trending
     youtube_category_id: "22"
-    enabled: true
+    enabled: false   # owner 2026-12-17: uploads paused ("filhal rokdo")
     # Long uploads get a Claude-written title + description in this language (owner 2026-11-12, long only)
     ai_longform_metadata: English
     max_retry_days: 7
